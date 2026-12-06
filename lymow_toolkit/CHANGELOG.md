@@ -1,24 +1,27 @@
-Lymow Toolkit v2.14.11
+Lymow Toolkit v2.15.0
 
-The RTK pause, reworked from a field report: it pauses when RTK is lost, lets a mower out of a shed, gives way to your Resume, and no longer fills the screen with alerts. It keeps your sign-in, settings, maps, layout and history — just update.
+Fleet Mode lets you choose which mower mows which zone, with a second pass by another mower; the online (Northflank) Toolkit's WiFi camera works away from home; and a set of fixes from field reports. It keeps your sign-in, settings, maps, layout and history — just update.
 
 
-- **Pause on RTK loss** — pauses when RTK is lost; the precision limit is its own switch.
-- **Docks in a shed** — the drive out from the dock is not paused before the first good fix.
-- **Your Resume wins** — a Resume from either app stands the RTK pause down until RTK is good again.
-- **Quieter alerts** — no false "could not be sent"; a repeated alert shows once with a count.
+- **Who mows what** — in Fleet Mode, pick the mower for each zone, plus an optional second pass.
+- **Event log, All mowers** — every mower's events in one list, each line naming its mower.
+- **Online camera** — a Northflank Toolkit's WiFi camera works away from home.
+- **This mow only waits for the zone** — no more roll-off from the dock before the blades start.
 
 
 ## New
 
-- **Pause on RTK loss pauses when RTK is lost** — no fix, or plain GPS — exactly what the switch means in the official app. Pausing while RTK is still present but its precision is worse than your limit is a new switch under it, **Also pause on poor precision** (Map → 🛰 Precision heat ⚙️). It is off by default; if you had changed the limit from 0.10 m it stays on. A limit saved to a zone or channel always applies there.
-- **Docks in a shed or garage:** the RTK pause no longer stops the mower on the map's docking channel, or on its way out from the dock until the first good fix of the mow — no setting needed. **Skip near the dock** still adds a distance of your own, and a limit you saved on the docking channel still applies.
-- **A Resume beats the RTK pause.** Resume the mower — in the official app, another Toolkit or this one — while the RTK or link pause is holding, and that pause stands down instead of pausing it again. It watches again once the signal has been good, or the mower is back on its dock.
-- **Changes to the pause guards' settings are in the event log**, with the old and new value.
+- **Fleet Mode: choose which mower mows which zone.** Pick zones on the Fleet map and press Start mow. When another mower's map covers the same lawn, a window asks who mows each zone: the zone's own mower is picked when it is free, a mower that is busy can't be picked, and you can change it. **Then** adds a second pass by another mower over the same ground — for example a Lymow One first, then a Lymow One Plus. The second pass starts the moment the first mower reports that zone finished. It waits while that mower is busy or in its Do Not Disturb hours, and it is dropped, with a line in the event log, if the first mow ends short of the zone or after a day.
+- **Event log in Fleet Mode:** a **Show** choice — this tab's mower, or **All mowers** in one list by time, each line starting with the mower's name. A downloaded log is named for the mower whose events it holds.
+- **Run online (Northflank): the WiFi camera works away from home.** The picture comes over the mower's own WiFi — straight across your home network when you are home, otherwise over the internet or Lymow's cloud relay — and the camera line says which: **direct**, **internet** or **via cloud**. If the mower moves to 4G, WiFi only stops instead of using it.
+- **This mow only waits for the zone.** A change made while the mower is on its dock, leaving it, on a channel or outside every zone is held and goes on once the mower is mowing in one of the mow's zones (pause, change, resume, as before). Like the official app, changes are locked while the mower returns to the dock.
+- **The mow % stays on while the mower heads to the dock** in the middle of a mow, as "heading to the dock" — on the dashboard, the readings bar and each Fleet tile.
+- **Warnings named,** as the official app names them: blade overheating (blade speed reduced, then restored), a dividing line too close to a no-go zone, and bumper jammed.
 
 ## Fixed
 
-- **An RTK or link pause that reached the mower should no longer show "A command could not be sent."** When the cloud is slow to confirm (for example with the official app open on the same account), the mower's own Paused state is taken as the answer, and the pause is resumed when the signal returns.
-- **The same alert repeated shows once, with a count** (×3), instead of filling the screen.
-- **Pause on RTK loss should no longer switch itself off and back on** as the mower heads home or docks.
-- **No "Precision guard held a pause" lines while the mower is charging** or otherwise not out mowing.
+- **A Lymow One should no longer drive off the dock before its blades spin up** after a This mow only change made on the dock.
+- **Settings → Backup should no longer stop** on a mow record that was left half-written; that record is set aside and logged, and the backup carries on.
+- **A saved Fleet Mode event log should be named for the mower whose events it holds** (it could carry another mower's name).
+- **Schedule times should match the official app on every firmware**, including after a daylight saving change, and a mower's own time zone keeps its daylight saving whatever the Toolkit's daylight saving setting says.
+- **The light window is logged in your local time**, not UTC.
