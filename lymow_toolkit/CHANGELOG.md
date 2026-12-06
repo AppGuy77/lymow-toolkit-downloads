@@ -1,12 +1,13 @@
-Lymow Toolkit v2.15.0
+Lymow Toolkit v2.15.1
 
-Fleet Mode lets you choose which mower mows which zone, with a second pass by another mower; the online (Northflank) Toolkit's WiFi camera works away from home; and a set of fixes from field reports. It keeps your sign-in, settings, maps, layout and history — just update.
+This update brings everything in v2.15.0 and v2.15.1: Fleet Mode lets you choose which mower mows which zone, with a second pass by another mower; the online (Northflank) Toolkit's WiFi camera works away from home; This mow only waits for the zone; labels that still showed in English are translated; and a set of fixes from field reports. It keeps your sign-in, settings, maps, layout and history — just update.
 
 
 - **Who mows what** — in Fleet Mode, pick the mower for each zone, plus an optional second pass.
 - **Event log, All mowers** — every mower's events in one list, each line naming its mower.
 - **Online camera** — a Northflank Toolkit's WiFi camera works away from home.
 - **This mow only waits for the zone** — no more roll-off from the dock before the blades start.
+- **Translations** — no English leftovers, one word for one thing in every language.
 
 
 ## New
@@ -20,6 +21,8 @@ Fleet Mode lets you choose which mower mows which zone, with a second pass by an
 
 ## Fixed
 
+- **Labels that still showed in English are translated** in every language, among them 🚜 Fleet Mode, Rollback Version and Chess Board.
+- **Each language uses one word for the same thing** across the Toolkit, its help and the wiki, matching the button or status it names — for example the dock, Docking, busy and the headlight window.
 - **A Lymow One should no longer drive off the dock before its blades spin up** after a This mow only change made on the dock.
 - **Settings → Backup should no longer stop** on a mow record that was left half-written; that record is set aside and logged, and the backup carries on.
 - **A saved Fleet Mode event log should be named for the mower whose events it holds** (it could carry another mower's name).
